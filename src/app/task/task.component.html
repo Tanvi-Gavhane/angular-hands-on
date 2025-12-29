@@ -1,0 +1,15 @@
+<app-new-task *ngIf="isAddingNewTask" [userId]="userId" (close)="onCloseOperation()" ></app-new-task>
+<section>
+    <header>
+        <h2>{{ name }}'s Tasks</h2>
+        <menu>
+            <button (click)="onAddingNewTask()">Add Task</button>
+        </menu>
+    </header>
+
+    <ul>
+        <li *ngFor="let task of selectedUserTasks">
+            <app-subtask [task]="task" ></app-subtask>
+        </li>
+    </ul>
+</section>

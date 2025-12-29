@@ -1,0 +1,19 @@
+<div class="header-content">
+  <app-header/>
+</div>
+
+<main>
+  <div class="page-content">
+    <ul id="user-list">
+    <li *ngFor="let user of users">
+      <app-user [user]="user" [selected]="user.id === selectedUserId" (select) = "onSelectUser($event)"/>
+    </li>
+   </ul>
+   <div  *ngIf="selectedUser; else fallback" class="task-bar">
+    <app-task [userId]="selectedUser.id" [name]="selectedUser.name" ></app-task>
+   </div>
+   <ng-template #fallback>
+      <p class="task-bar" id="fallback">Please select any user to see the associated Tasks!</p>
+    </ng-template>
+  </div>
+</main>
